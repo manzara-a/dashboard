@@ -1,0 +1,880 @@
+<title>Panel de Ventas — Concepto de Estilo</title>
+<style>
+  :root{
+    color-scheme: light;
+    --parchment: #faf5ec;
+    --card: #f2ead9;
+    --ink: #211823;
+    --ink-soft: #5b4e56;
+    --muted: #8a7c82;
+    --hairline: rgba(33,24,35,0.14);
+    --hairline-strong: rgba(33,24,35,0.24);
+    --gilt: #9c7a2e;
+    --gilt-soft: rgba(156,122,46,0.35);
+    --bordeaux: #7c2635;
+    --bordeaux-ink: #591a26;
+    --chip-bg: rgba(33,24,35,0.05);
+    --chip-bg-active: rgba(124,38,53,0.10);
+
+    --series-eventos: #2a78d6;
+    --series-host: #eb6834;
+    --series-vinos: #1baf7a;
+    --series-togo: #4a3aa7;
+
+    --status-good: #0ca30c;
+    --status-warning: #c98500;
+    --status-serious: #d9612f;
+    --status-critical: #d03b3b;
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --parchment: #191218;
+      --card: #221a24;
+      --ink: #f3ece8;
+      --ink-soft: #cabcc3;
+      --muted: #93838b;
+      --hairline: rgba(255,255,255,0.12);
+      --hairline-strong: rgba(255,255,255,0.22);
+      --gilt: #cda94f;
+      --gilt-soft: rgba(205,169,79,0.35);
+      --bordeaux: #b5495a;
+      --bordeaux-ink: #f0c3ca;
+      --chip-bg: rgba(255,255,255,0.06);
+      --chip-bg-active: rgba(181,73,90,0.20);
+
+      --series-eventos: #3987e5;
+      --series-host: #d95926;
+      --series-vinos: #199e70;
+      --series-togo: #9085e9;
+
+      --status-good: #2fbf2f;
+      --status-warning: #e8ab2e;
+      --status-serious: #ec835a;
+      --status-critical: #e66767;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --parchment: #191218;
+    --card: #221a24;
+    --ink: #f3ece8;
+    --ink-soft: #cabcc3;
+    --muted: #93838b;
+    --hairline: rgba(255,255,255,0.12);
+    --hairline-strong: rgba(255,255,255,0.22);
+    --gilt: #cda94f;
+    --gilt-soft: rgba(205,169,79,0.35);
+    --bordeaux: #b5495a;
+    --bordeaux-ink: #f0c3ca;
+    --chip-bg: rgba(255,255,255,0.06);
+    --chip-bg-active: rgba(181,73,90,0.20);
+
+    --series-eventos: #3987e5;
+    --series-host: #d95926;
+    --series-vinos: #199e70;
+    --series-togo: #9085e9;
+
+    --status-good: #2fbf2f;
+    --status-warning: #e8ab2e;
+    --status-serious: #ec835a;
+    --status-critical: #e66767;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --parchment: #faf5ec;
+    --card: #f2ead9;
+    --ink: #211823;
+    --ink-soft: #5b4e56;
+    --muted: #8a7c82;
+    --hairline: rgba(33,24,35,0.14);
+    --hairline-strong: rgba(33,24,35,0.24);
+    --gilt: #9c7a2e;
+    --gilt-soft: rgba(156,122,46,0.35);
+    --bordeaux: #7c2635;
+    --bordeaux-ink: #591a26;
+    --chip-bg: rgba(33,24,35,0.05);
+    --chip-bg-active: rgba(124,38,53,0.10);
+    --series-eventos: #2a78d6;
+    --series-host: #eb6834;
+    --series-vinos: #1baf7a;
+    --series-togo: #4a3aa7;
+  }
+
+  *{ box-sizing: border-box; }
+  body{ margin:0; }
+  .board{
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: var(--font-body);
+    min-height: 100%;
+    padding: clamp(20px, 4vw, 56px);
+    display: flex;
+    justify-content: center;
+  }
+  .sheet{
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .masthead-top{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .eyebrow{
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bordeaux);
+  }
+  .masthead-controls{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  select#monthSelect{
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  select#monthSelect:focus-visible{
+    outline: 2px solid var(--bordeaux);
+    outline-offset: 2px;
+  }
+  .theme-toggle{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline-strong);
+    background: var(--card);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .theme-toggle:hover{ color: var(--ink); border-color: var(--gilt); }
+  .theme-toggle:focus-visible{ outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+  .theme-toggle svg{ width: 16px; height: 16px; }
+
+  .title-row{ display:flex; align-items:baseline; gap: 14px; flex-wrap: wrap; }
+  h1.month-title{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(30px, 4.4vw, 42px);
+    margin: 0;
+    letter-spacing: 0.005em;
+  }
+  .subtitle{
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Hero ledger ---------- */
+  .hero{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+  .hero-figure{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hero-label{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .hero-number{
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(38px, 7vw, 60px);
+    font-weight: 600;
+    line-height: 1;
+    border-bottom: 3px solid var(--bordeaux);
+    padding-bottom: 6px;
+    display: inline-block;
+  }
+  .hero-side{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    text-align: right;
+  }
+  .status-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px 4px 8px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+  }
+  .status-pill .dot{ width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .hero-meta-caption{ font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---------- Menu strip (signature) ---------- */
+  .menu-strip{
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--gilt);
+    border-bottom: 1px solid var(--gilt);
+    padding: 3px 0;
+  }
+  .menu-strip::before, .menu-strip::after{ content: none; }
+  .menu-strip-inner{
+    display: contents;
+  }
+  .menu-item{
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid var(--hairline);
+  }
+  .menu-item:first-child{ border-left: none; padding-left: 4px; }
+  .menu-item:last-child{ padding-right: 4px; }
+  .menu-label{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+  .menu-amount{
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .menu-status{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .menu-status .dot{ width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+  /* ---------- Filters / legend ---------- */
+  .filters{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .chip-row{ display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-family: var(--font-body);
+    color: var(--ink-soft);
+    background: var(--chip-bg);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 12px 6px 10px;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, opacity .15s ease;
+  }
+  .chip .dot{ width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .chip[aria-pressed="true"]{ background: var(--chip-bg-active); color: var(--ink); font-weight: 600; }
+  .chip.is-dim{ opacity: 0.45; }
+  .chip:hover{ color: var(--ink); }
+  .chip:focus-visible{ outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+
+  .table-toggle{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .table-toggle:hover{ color: var(--bordeaux); text-decoration-color: var(--bordeaux); }
+  .table-toggle:focus-visible{ outline: 2px solid var(--bordeaux); outline-offset: 2px; }
+
+  /* ---------- Chart card ---------- */
+  .card{
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 20px 20px 8px;
+  }
+  .card-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .card-title{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+  }
+  .chart-wrap{ position: relative; }
+  svg.chart{ width: 100%; height: auto; display: block; overflow: visible; }
+  .gridline{ stroke: var(--hairline); stroke-width: 1; }
+  .axis-label{ fill: var(--muted); font-size: 10.5px; font-family: var(--font-body); }
+  .series-line{ fill: none; stroke-width: 2; transition: opacity .15s ease; }
+  .series-line.is-dim{ opacity: 0.15; }
+  .series-dot{ transition: opacity .15s ease; }
+  .series-dot.is-dim{ opacity: 0.15; }
+  .month-mark{ stroke: var(--gilt); stroke-width: 1.4; stroke-dasharray: 2 3; }
+
+  .crosshair{ stroke: var(--ink-soft); stroke-width: 1; opacity: 0; pointer-events: none; }
+  .hover-rect{ fill: transparent; }
+
+  .tooltip{
+    position: absolute;
+    pointer-events: none;
+    background: var(--parchment);
+    border: 1px solid var(--hairline-strong);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.16);
+    opacity: 0;
+    transform: translate(-50%, -110%);
+    transition: opacity .1s ease;
+    white-space: nowrap;
+    z-index: 5;
+  }
+  .tooltip.visible{ opacity: 1; }
+  .tooltip-month{ font-weight: 700; margin-bottom: 5px; }
+  .tooltip-row{ display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .tooltip-row + .tooltip-row{ margin-top: 3px; }
+  .tooltip-row .dot{ width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .tooltip-row .val{ margin-left: auto; padding-left: 14px; font-family: var(--font-mono); }
+
+  table.data-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.data-table caption{ text-align: left; font-size: 12px; color: var(--muted); padding-bottom: 8px; }
+  table.data-table th, table.data-table td{
+    text-align: right;
+    padding: 8px 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.data-table th:first-child, table.data-table td:first-child{ text-align: left; }
+  table.data-table thead th{
+    border-bottom: 1px solid var(--gilt);
+    font-weight: 600;
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  table.data-table tbody td{ border-bottom: 1px solid var(--hairline); }
+  table.data-table tbody tr:last-child td{ border-bottom: none; }
+  .month-table{ overflow-x: auto; }
+
+  /* ---------- Detail table ---------- */
+  .detail-table-wrap{ overflow-x: auto; }
+  table.detail{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.detail th, table.detail td{ padding: 11px 10px; text-align: right; }
+  table.detail th:first-child, table.detail td:first-child{ text-align: left; }
+  table.detail thead th{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--gilt);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  table.detail thead th:focus-visible{ outline: 2px solid var(--bordeaux); outline-offset: -2px; }
+  table.detail thead th .arrow{ font-size: 10px; margin-left: 3px; opacity: 0.5; }
+  table.detail thead th.sorted .arrow{ opacity: 1; color: var(--bordeaux); }
+  table.detail tbody td{ border-bottom: 1px solid var(--hairline); font-variant-numeric: tabular-nums; }
+  table.detail tbody tr.total-row td{ border-bottom: none; border-top: 1px solid var(--gilt); font-weight: 700; padding-top: 13px; }
+  table.detail td.cat-cell{ display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  table.detail td.cat-cell .dot{ width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+  }
+  .pill .dot{ width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+  footer.note{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+    padding: 4px 0 0;
+  }
+
+  @media (max-width: 640px){
+    .menu-strip{ grid-template-columns: repeat(2, 1fr); }
+    .menu-item:nth-child(2){ border-left: 1px solid var(--hairline); }
+    .menu-item:nth-child(3){ border-left: none; padding-left: 4px; }
+    .hero{ align-items: flex-start; }
+    .hero-side{ align-items: flex-start; text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+
+<div class="board">
+  <div class="sheet">
+
+    <div class="masthead">
+      <div class="masthead-top">
+        <span class="eyebrow">Panel de ventas — concepto de estilo</span>
+        <div class="masthead-controls">
+          <select id="monthSelect" aria-label="Mes"></select>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema claro/oscuro">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </div>
+      <div class="title-row">
+        <h1 class="month-title" id="monthTitle">Julio 2026</h1>
+        <span class="subtitle">Grupo hospitalidad · Restaurante · Eventos · Vinos · To Go</span>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-figure">
+        <span class="hero-label">Ingresos del mes</span>
+        <span class="hero-number" id="heroNumber">$0</span>
+      </div>
+      <div class="hero-side">
+        <span class="status-pill" id="heroPill"><span class="dot"></span><span id="heroPillText"></span></span>
+        <span class="hero-meta-caption" id="heroCaption"></span>
+      </div>
+    </div>
+
+    <div class="menu-strip" id="menuStrip"></div>
+
+    <div class="filters">
+      <div class="chip-row" id="chipRow"></div>
+      <button class="table-toggle" id="tableToggle" type="button" aria-pressed="false">Ver como tabla</button>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Tendencia · enero – julio 2026</span>
+      </div>
+      <div class="chart-wrap" id="chartWrap">
+        <svg class="chart" id="chartSvg" viewBox="0 0 720 260" role="img" aria-label="Tendencia mensual de ingresos por categoría, enero a julio 2026"></svg>
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+      <div class="month-table" id="monthTableWrap" hidden></div>
+    </div>
+
+    <div class="card detail-table-wrap">
+      <div class="card-head">
+        <span class="card-title">Detalle por categoría — <span id="detailMonthLabel"></span></span>
+      </div>
+      <table class="detail" id="detailTable">
+        <thead>
+          <tr>
+            <th data-key="label" tabindex="0">Categoría <span class="arrow">↕</span></th>
+            <th data-key="meta" tabindex="0">Meta <span class="arrow">↕</span></th>
+            <th data-key="real" tabindex="0">Real <span class="arrow">↕</span></th>
+            <th data-key="pct" tabindex="0">% Alcance <span class="arrow">↕</span></th>
+            <th data-key="status" tabindex="0">Estado <span class="arrow">↕</span></th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+
+    <footer class="note">Datos de muestra para explorar el estilo · aún sin conexión a Dashboard_Ventas_Hospitalidad.xlsx</footer>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MONTHS = ["Ene","Feb","Mar","Abr","May","Jun","Jul"];
+  var MONTH_NAMES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio"];
+
+  var CATEGORIES = [
+    { key: "eventos", label: "Eventos",  color: "var(--series-eventos)", meta: 590000,
+      values: [481000,495000,512000,540000,558000,575000,612300] },
+    { key: "host",    label: "Host",     color: "var(--series-host)",    meta: 980000,
+      values: [850000,870000,905000,930000,918000,902000,891400] },
+    { key: "vinos",   label: "Vinos",    color: "var(--series-vinos)",   meta: 610000,
+      values: [560000,552000,575000,590000,570000,555000,537900] },
+    { key: "togo",    label: "To Go",    color: "var(--series-togo)",    meta: 335000,
+      values: [290000,300000,315000,330000,345000,360000,375900] }
+  ];
+
+  var isoDot = null; // resolved --series-* colors, filled after mount
+  var activeMonth = MONTHS.length - 1;
+  var dimmed = {};   // key -> true when isolated-off
+  var sortState = { key: "pct", dir: -1 };
+
+  function fmtMoney(n){
+    return "$" + Math.round(n).toLocaleString("es-MX");
+  }
+  function fmtPct(n){
+    return n.toFixed(1) + "%";
+  }
+  function statusFor(pct){
+    if (pct >= 100) return { key: "good",    label: "En meta",      color: "var(--status-good)" };
+    if (pct >= 90)  return { key: "warning", label: "Cerca",        color: "var(--status-warning)" };
+    return               { key: "serious",  label: "Atención",     color: "var(--status-serious)" };
+  }
+
+  function totalFor(monthIdx){
+    var real = 0, meta = 0;
+    CATEGORIES.forEach(function(c){ real += c.values[monthIdx]; meta += c.meta; });
+    return { real: real, meta: meta, pct: (real / meta) * 100 };
+  }
+
+  /* ---------------- Masthead: month select + theme toggle ---------------- */
+  var monthSelect = document.getElementById("monthSelect");
+  MONTH_NAMES.forEach(function(name, i){
+    var opt = document.createElement("option");
+    opt.value = i; opt.textContent = name + " 2026";
+    monthSelect.appendChild(opt);
+  });
+  monthSelect.value = activeMonth;
+  monthSelect.addEventListener("change", function(){
+    activeMonth = Number(monthSelect.value);
+    render();
+  });
+
+  var SUN = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.5 4.5l1.7 1.7M17.8 17.8l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.5 19.5l1.7-1.7M17.8 6.2l1.7-1.7"/>';
+  var MOON = '<path d="M20 14.2A8.3 8.3 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/>';
+  var themeToggle = document.getElementById("themeToggle");
+  var themeIcon = document.getElementById("themeIcon");
+  function currentTheme(){
+    var explicit = document.documentElement.getAttribute("data-theme");
+    if (explicit) return explicit;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function paintThemeIcon(){
+    themeIcon.innerHTML = currentTheme() === "dark" ? SUN : MOON;
+  }
+  themeToggle.addEventListener("click", function(){
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    paintThemeIcon();
+    requestAnimationFrame(render); // re-resolve CSS var colors for the new theme
+  });
+  paintThemeIcon();
+
+  /* ---------------- Hero ledger ---------------- */
+  var heroNumber = document.getElementById("heroNumber");
+  var heroPill = document.getElementById("heroPill");
+  var heroPillText = document.getElementById("heroPillText");
+  var heroCaption = document.getElementById("heroCaption");
+  var monthTitle = document.getElementById("monthTitle");
+
+  function renderHero(){
+    var t = totalFor(activeMonth);
+    heroNumber.textContent = fmtMoney(t.real);
+    var st = statusFor(t.pct);
+    heroPill.querySelector(".dot").style.background = st.color;
+    heroPillText.textContent = fmtPct(t.pct) + " de la meta";
+    heroPillText.style.color = st.color;
+    heroCaption.textContent = "Meta mensual: " + fmtMoney(t.meta);
+    monthTitle.textContent = MONTH_NAMES[activeMonth] + " 2026";
+  }
+
+  /* ---------------- Menu strip ---------------- */
+  var menuStrip = document.getElementById("menuStrip");
+  function renderMenuStrip(){
+    menuStrip.innerHTML = "";
+    CATEGORIES.forEach(function(c){
+      var real = c.values[activeMonth];
+      var pct = (real / c.meta) * 100;
+      var st = statusFor(pct);
+      var item = document.createElement("div");
+      item.className = "menu-item";
+      item.innerHTML =
+        '<span class="menu-label">' + c.label + '</span>' +
+        '<span class="menu-amount">' + fmtMoney(real) + '</span>' +
+        '<span class="menu-status"><span class="dot" style="background:' + st.color + '"></span>' + fmtPct(pct) + '</span>';
+      menuStrip.appendChild(item);
+    });
+  }
+
+  /* ---------------- Filter chips (double as chart legend / isolate) ---------------- */
+  var chipRow = document.getElementById("chipRow");
+  CATEGORIES.forEach(function(c){
+    var chip = document.createElement("button");
+    chip.className = "chip";
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", "true");
+    chip.dataset.key = c.key;
+    chip.innerHTML = '<span class="dot" style="background:' + c.color + '"></span>' + c.label;
+    chip.addEventListener("click", function(){
+      dimmed[c.key] = !dimmed[c.key];
+      chip.setAttribute("aria-pressed", String(!dimmed[c.key]));
+      chip.classList.toggle("is-dim", !!dimmed[c.key]);
+      renderChart();
+    });
+    chipRow.appendChild(chip);
+  });
+
+  /* ---------------- Line chart ---------------- */
+  var svg = document.getElementById("chartSvg");
+  var tooltip = document.getElementById("tooltip");
+  var chartWrap = document.getElementById("chartWrap");
+  var PAD = { top: 14, right: 14, bottom: 26, left: 14 };
+  var VB_W = 720, VB_H = 260;
+  var plotW = VB_W - PAD.left - PAD.right;
+  var plotH = VB_H - PAD.top - PAD.bottom;
+
+  function scaleY(){
+    var all = [];
+    CATEGORIES.forEach(function(c){ all = all.concat(c.values); });
+    var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+    var span = max - min;
+    var lo = min - span * 0.15, hi = max + span * 0.15;
+    return function(v){ return PAD.top + plotH - ((v - lo) / (hi - lo)) * plotH; };
+  }
+  function scaleX(i){
+    return PAD.left + (i / (MONTHS.length - 1)) * plotW;
+  }
+  function resolveColor(varExpr){
+    var m = varExpr.match(/var\((--[a-z-]+)\)/);
+    if (!m) return varExpr;
+    return getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim();
+  }
+
+  function svgEl(tag, attrs){
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function renderChart(){
+    svg.innerHTML = "";
+    var y = scaleY();
+
+    // gridlines (3, recessive)
+    for (var g = 0; g < 3; g++){
+      var gy = PAD.top + (plotH / 2) * g;
+      svg.appendChild(svgEl("line", { class: "gridline", x1: PAD.left, x2: VB_W - PAD.right, y1: gy, y2: gy }));
+    }
+
+    // month axis labels
+    MONTHS.forEach(function(m, i){
+      var t = svgEl("text", { class: "axis-label", x: scaleX(i), y: VB_H - 6, "text-anchor": "middle" });
+      t.textContent = m;
+      svg.appendChild(t);
+    });
+
+    // active month guide
+    svg.appendChild(svgEl("line", {
+      class: "month-mark", x1: scaleX(activeMonth), x2: scaleX(activeMonth),
+      y1: PAD.top, y2: PAD.top + plotH
+    }));
+
+    CATEGORIES.forEach(function(c){
+      var color = resolveColor(c.color);
+      var isDim = !!dimmed[c.key];
+      var d = c.values.map(function(v, i){
+        return (i === 0 ? "M" : "L") + scaleX(i).toFixed(1) + " " + y(v).toFixed(1);
+      }).join(" ");
+      var path = svgEl("path", {
+        class: "series-line" + (isDim ? " is-dim" : ""),
+        d: d, stroke: color, "stroke-linecap": "round", "stroke-linejoin": "round"
+      });
+      svg.appendChild(path);
+
+      c.values.forEach(function(v, i){
+        var r = i === activeMonth ? 4 : 3;
+        var dot = svgEl("circle", {
+          class: "series-dot" + (isDim ? " is-dim" : ""),
+          cx: scaleX(i), cy: y(v), r: r, fill: color
+        });
+        if (i === activeMonth){
+          dot.setAttribute("stroke", resolveColor("var(--card)"));
+          dot.setAttribute("stroke-width", "2");
+        }
+        svg.appendChild(dot);
+      });
+    });
+
+    // hover hit-areas per month
+    MONTHS.forEach(function(m, i){
+      var hit = svgEl("rect", {
+        class: "hover-rect", x: scaleX(i) - (plotW / (MONTHS.length - 1)) / 2,
+        y: PAD.top, width: plotW / (MONTHS.length - 1), height: plotH
+      });
+      hit.addEventListener("mouseenter", function(){ showTooltip(i); });
+      hit.addEventListener("focus", function(){ showTooltip(i); });
+      hit.addEventListener("mouseleave", hideTooltip);
+      hit.setAttribute("tabindex", "0");
+      svg.appendChild(hit);
+    });
+
+    var crosshair = svgEl("line", { class: "crosshair", id: "crosshairLine", y1: PAD.top, y2: PAD.top + plotH });
+    svg.appendChild(crosshair);
+  }
+
+  function showTooltip(i){
+    var crosshair = document.getElementById("crosshairLine");
+    var x = scaleX(i);
+    crosshair.setAttribute("x1", x); crosshair.setAttribute("x2", x);
+    crosshair.style.opacity = 1;
+
+    var rows = CATEGORIES.map(function(c){
+      var color = resolveColor(c.color);
+      var dim = dimmed[c.key] ? "opacity:.4" : "";
+      return '<div class="tooltip-row" style="' + dim + '"><span class="dot" style="background:' + color + '"></span>' +
+        c.label + '<span class="val">' + fmtMoney(c.values[i]) + '</span></div>';
+    }).join("");
+    tooltip.innerHTML = '<div class="tooltip-month">' + MONTHS[i] + ' 2026</div>' + rows;
+
+    var pct = x / VB_W * 100;
+    tooltip.style.left = pct + "%";
+    tooltip.style.top = "0px";
+    tooltip.classList.add("visible");
+  }
+  function hideTooltip(){
+    var crosshair = document.getElementById("crosshairLine");
+    if (crosshair) crosshair.style.opacity = 0;
+    tooltip.classList.remove("visible");
+  }
+
+  /* ---------------- Table view (accessible twin of the chart) ---------------- */
+  var tableToggle = document.getElementById("tableToggle");
+  var monthTableWrap = document.getElementById("monthTableWrap");
+  var showingTable = false;
+
+  function renderMonthTable(){
+    var head = "<tr><th>Categoría</th>" + MONTHS.map(function(m){ return "<th>" + m + "</th>"; }).join("") + "</tr>";
+    var rows = CATEGORIES.map(function(c){
+      return "<tr><td>" + c.label + "</td>" + c.values.map(function(v){ return "<td>" + fmtMoney(v) + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    monthTableWrap.innerHTML =
+      '<table class="data-table"><caption>Ingresos mensuales por categoría, enero–julio 2026</caption><thead>' + head + '</thead><tbody>' + rows + '</tbody></table>';
+  }
+  tableToggle.addEventListener("click", function(){
+    showingTable = !showingTable;
+    tableToggle.setAttribute("aria-pressed", String(showingTable));
+    tableToggle.textContent = showingTable ? "Ver gráfica" : "Ver como tabla";
+    chartWrap.hidden = showingTable;
+    monthTableWrap.hidden = !showingTable;
+    if (showingTable) renderMonthTable();
+  });
+
+  /* ---------------- Detail table (sortable) ---------------- */
+  var detailBody = document.getElementById("detailBody");
+  var detailMonthLabel = document.getElementById("detailMonthLabel");
+  var detailTable = document.getElementById("detailTable");
+
+  function renderDetailTable(){
+    detailMonthLabel.textContent = MONTH_NAMES[activeMonth] + " 2026";
+    var rows = CATEGORIES.map(function(c){
+      var real = c.values[activeMonth];
+      var pct = (real / c.meta) * 100;
+      return { label: c.label, color: c.color, meta: c.meta, real: real, pct: pct, status: statusFor(pct) };
+    });
+    rows.sort(function(a, b){
+      var av = a[sortState.key], bv = b[sortState.key];
+      if (sortState.key === "label") return sortState.dir * String(av).localeCompare(String(bv));
+      if (sortState.key === "status") return sortState.dir * (a.status.key === b.status.key ? 0 : (a.status.key > b.status.key ? 1 : -1));
+      return sortState.dir * (av - bv);
+    });
+
+    detailBody.innerHTML = rows.map(function(r){
+      return '<tr>' +
+        '<td class="cat-cell"><span class="dot" style="background:' + resolveColor(r.color) + '"></span>' + r.label + '</td>' +
+        '<td>' + fmtMoney(r.meta) + '</td>' +
+        '<td>' + fmtMoney(r.real) + '</td>' +
+        '<td>' + fmtPct(r.pct) + '</td>' +
+        '<td><span class="pill"><span class="dot" style="background:' + r.status.color + '"></span>' + r.status.label + '</span></td>' +
+        '</tr>';
+    }).join("");
+
+    var t = totalFor(activeMonth);
+    var tst = statusFor(t.pct);
+    detailBody.innerHTML += '<tr class="total-row">' +
+      '<td>Total</td><td>' + fmtMoney(t.meta) + '</td><td>' + fmtMoney(t.real) + '</td>' +
+      '<td>' + fmtPct(t.pct) + '</td>' +
+      '<td><span class="pill"><span class="dot" style="background:' + tst.color + '"></span>' + tst.label + '</span></td></tr>';
+
+    detailTable.querySelectorAll("thead th").forEach(function(th){
+      th.classList.toggle("sorted", th.dataset.key === sortState.key);
+      th.querySelector(".arrow").textContent = th.dataset.key === sortState.key ? (sortState.dir === 1 ? "↑" : "↓") : "↕";
+    });
+  }
+  detailTable.querySelectorAll("thead th").forEach(function(th){
+    function activate(){
+      if (sortState.key === th.dataset.key) sortState.dir *= -1;
+      else { sortState.key = th.dataset.key; sortState.dir = th.dataset.key === "label" ? 1 : -1; }
+      renderDetailTable();
+    }
+    th.addEventListener("click", activate);
+    th.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+  });
+
+  /* ---------------- Mount ---------------- */
+  function render(){
+    renderHero();
+    renderMenuStrip();
+    renderChart();
+    renderDetailTable();
+    if (showingTable) renderMonthTable();
+    hideTooltip();
+  }
+  render();
+})();
+</script>
